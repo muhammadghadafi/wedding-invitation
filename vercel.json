@@ -1,0 +1,10 @@
+{
+    "framework": "vite",
+    "buildCommand": "npm run build",
+    "outputDirectory": "dist",
+    "rewrites": [
+        { "source": "/wanita", "destination": "/wanita.html" },
+        { "source": "/pria", "destination": "/pria.html" },
+        { "source": "/(.*)", "destination": "/index.html" }
+    ]
+}

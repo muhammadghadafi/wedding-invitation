@@ -1,0 +1,212 @@
+@import "tailwindcss";
+
+@theme {
+    --font-marcellus: "Marcellus", serif;
+    --font-alegreya: "Alegreya Sans", sans-serif;
+    --font-parisienne: "Parisienne", cursive;
+    --font-gilda: "Gilda Display", serif;
+    --font-nunito: "Nunito Sans", sans-serif;
+    --font-archivo: "Archivo Variable", sans-serif;
+
+    --font-philosopher: "Philosopher", serif;
+    --font-italiana: "Italiana", serif;
+    --font-jost: "Jost", sans-serif;
+    --font-caprasimo: "Caprasimo", serif;
+    --font-outfit: "Outfit", sans-serif;
+    --font-pixel: "VT323", monospace;
+    --font-arcade: "Silkscreen", sans-serif;
+    --font-bagel: "Bagel Fat One", sans-serif;
+    --font-berkshire: "Berkshire Swash", serif;
+    --font-quicksand: "Quicksand", sans-serif;
+    --font-jakarta: "Plus Jakarta Sans", sans-serif;
+    --font-vibes: "Great Vibes", cursive;
+    --font-playfair: "Playfair Display", serif;
+    --font-poppins: "Poppins", sans-serif;
+    --font-cinzel: "Cinzel Decorative", serif;
+    --font-cormorant: "Cormorant Garamond", serif;
+    --font-lora: "Lora", serif;
+    --font-arab: "Amiri", serif;
+
+    /* Versi A: mempelai wanita */
+    --color-dusty: #e8a0b4;
+    --color-blush: #f8e1e7;
+    --color-mawar: #a3486a;
+    --color-gold: #c9a66b;
+    --color-kopi: #4a3b3f;
+    --color-susu: #fffaf8;
+
+    /* Versi B: mempelai pria, adat Minang */
+    --color-minang: #7a1f1f;
+    --color-tanah: #2a0f0f;
+    --color-arang: #1c1c1c;
+    --color-songket: #d4af37;
+    --color-krem: #f5e9d3;
+    --color-senja: #d98f35;
+
+    --color-marun: #4b0f19;
+    --color-marun-tua: #2f080f;
+    --color-emas: #d3a955;
+    --color-gading: #f8edd8;
+
+    --color-sage: #566b51;
+    --color-hutan: #2f4234;
+    --color-kelopak: #f7dfd6;
+    --color-kertas: #fbf8f1;
+}
+
+/* Browser HP tidak boleh memperbesar huruf sendiri */
+html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+}
+
+body {
+    margin: 0;
+    -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 {
+    text-wrap: balance;
+}
+
+button, a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+}
+
+/* Huruf lebar untuk tema Minimalis */
+.huruf-lebar {
+    font-stretch: 125%;
+    font-weight: 800;
+    letter-spacing: -0.045em;
+    line-height: 0.8;
+}
+
+/* Bingkai kubah untuk tema Adat */
+.kubah {
+    clip-path: url(#kubah);
+}
+
+.tanpa-scrollbar {
+    scrollbar-width: none;
+}
+
+.tanpa-scrollbar::-webkit-scrollbar {
+    display: none;
+}
+
+/* ===== Gerakan yang berulang terus ===== */
+@keyframes ayun {
+    from { rotate: -2.5deg; }
+    to { rotate: 2.5deg; }
+}
+
+@keyframes putar {
+    to { rotate: 360deg; }
+}
+
+@keyframes kepak {
+    from { transform: rotateY(0deg); }
+    to { transform: rotateY(58deg); }
+}
+
+@keyframes kilau {
+    to { background-position: -200% 0; }
+}
+
+@keyframes perbesar {
+    from { scale: 1; }
+    to { scale: 1.14; }
+}
+
+@keyframes napas {
+    from { scale: 1; }
+    to { scale: 1.05; }
+}
+
+@keyframes geser-pita {
+    to { transform: translateX(40px); }
+}
+
+@keyframes jalan {
+    to { transform: translateX(-50%); }
+}
+
+.ayun { animation: ayun 4.5s ease-in-out infinite alternate; }
+.putar { animation: putar 60s linear infinite; transform-origin: center; }
+.kepak { animation: kepak 0.34s ease-in-out infinite alternate; }
+.napas { animation: napas 3.5s ease-in-out infinite alternate; }
+.ken-burns { animation: perbesar 9s ease-out both; }
+.geser-pita { animation: geser-pita 5s linear infinite; }
+.jalan { animation: jalan 18s linear infinite; }
+
+/* Noda cat air di latar yang bergeser pelan */
+@keyframes cat-air {
+    to { transform: translate(14%, -10%) scale(1.25); }
+}
+
+.cat-air { animation: cat-air 16s ease-in-out infinite alternate; }
+
+/* Tulisan emas berkilau */
+.kilau {
+    background: linear-gradient(100deg, #d3a955 35%, #fff3cf 50%, #d3a955 65%) 0 0 / 200% 100%;
+    background-clip: text;
+    color: transparent;
+    animation: kilau 5s linear infinite;
+}
+
+@keyframes ombak {
+    to { transform: translateX(-200px); }
+}
+
+@keyframes apung {
+    from { transform: translateY(-5px) rotate(-2deg); }
+    to { transform: translateY(6px) rotate(2deg); }
+}
+
+@keyframes melayang {
+    from { transform: translateX(-18px); }
+    to { transform: translateX(22px); }
+}
+
+@keyframes bintang-jatuh {
+    0% { transform: translate(0, 0) scaleX(0); opacity: 0; }
+    4% { opacity: 1; }
+    14%, 100% { transform: translate(-320px, 190px) scaleX(1); opacity: 0; }
+}
+
+.ombak { animation: ombak 7s linear infinite; }
+.apung { animation: apung 3.2s ease-in-out infinite alternate; }
+.melayang { animation: melayang 9s ease-in-out infinite alternate; }
+.bintang-jatuh { animation: bintang-jatuh 7s ease-in infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+    .ayun, .putar, .kepak, .napas, .ken-burns, .geser-pita, .jalan, .cat-air, .kilau, .ombak, .apung, .melayang {
+        animation: none;
+    }
+
+    .bintang-jatuh {
+        display: none;
+    }
+}
+
+/* Tema hijau (Garden Green): menimpa warna bawaan. Utama di versi wanita, versi pria pakai lewat ?tema=hijau */
+.hijau-wanita {
+    --color-dusty: #b7c9a3;
+    --color-blush: #e7eedd;
+    --color-mawar: #4d6a39;
+    --color-kopi: #2e3a29;
+    --color-susu: #fbfcf6;
+}
+
+.hijau-pria {
+    --color-minang: #3d5232;
+    --color-tanah: #172119;
+    --color-arang: #111813;
+    --color-senja: #b3ad6c;
+    --merah: #5f7d47;
+}
