@@ -171,7 +171,7 @@ export default function Home() {
                 <footer className="bg-[#111] px-5 py-14 text-[#f1f5e6] sm:px-12">
                     <div className="mx-auto grid max-w-[86rem] gap-8 sm:grid-cols-[1fr_auto] sm:items-end">
                         <div className="max-w-xl">
-                            <p className="text-xl leading-snug">Dibuat dengan React, Tailwind CSS, dan Motion. Ucapan dan konfirmasi tamu tersimpan ke Google Sheets, tanpa server sendiri.</p>
+                            <p className="text-xl leading-snug">Dibuat dengan React, Tailwind CSS, dan Motion. Ucapan dan konfirmasi tamu bisa disimpan ke Google Sheets, tanpa server sendiri.</p>
                             <p className="mt-4 text-sm opacity-75">Semua nama, alamat, dan nomor rekening di sini hanya karangan. Foto dari Unsplash.</p>
                         </div>
                         <a href="https://github.com/muhammadghadafi/wedding-invitation" target="_blank" rel="noopener noreferrer" className="w-fit rounded-full border-2 border-current px-7 py-3 text-lg font-bold transition-colors hover:bg-[#d9f24f] hover:text-[#111]">Lihat kodenya di GitHub</a>
