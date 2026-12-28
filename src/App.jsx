@@ -1,9 +1,9 @@
 import { MotionConfig } from "motion/react";
 import { lazy, Suspense } from "react";
 import { BrowserRouter, Navigate, Route, Routes } from "react-router";
-import Home from "./views/Home";
 
-// Tiap tema dimuat hanya saat dibuka, supaya undangan cepat tampil
+// Tiap halaman dimuat hanya saat dibuka, supaya undangan cepat tampil
+const Home = lazy(() => import("./views/Home"));
 const Adat = lazy(() => import("./views/Adat"));
 const Bintang = lazy(() => import("./views/Bintang"));
 const Chat = lazy(() => import("./views/Chat"));

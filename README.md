@@ -4,13 +4,17 @@ Undangan pernikahan digital berbasis web, dibuka lewat link dengan nama tamu (`?
 
 Proyek ini versi demo dari pesanan undangan sungguhan. **Semua nama, alamat, dan nomor rekening hanya karangan.** Foto diambil dari [Unsplash](https://unsplash.com).
 
-**Demo:** _(link menyusul setelah deploy)_
+**Demo:** https://undangan-demo-rust.vercel.app
 
-- Versi mempelai wanita (tema hijau): `/wanita?to=Budi Santoso`
-- Versi mempelai pria (adat Minang): `/pria?to=Budi Santoso`
-- Contoh 12 tema lain: `/`
+- Versi mempelai wanita (tema hijau): [/wanita?to=Budi Santoso](https://undangan-demo-rust.vercel.app/wanita?to=Budi%20Santoso)
+- Versi mempelai pria (adat Minang): [/pria?to=Budi Santoso](https://undangan-demo-rust.vercel.app/pria?to=Budi%20Santoso)
+- Ketik nama, buka amplop, dan 12 tema lain: [halaman depan](https://undangan-demo-rust.vercel.app)
 
 ## Tampilan
+
+**Halaman depan: ketik nama, lalu buka amplopnya**
+
+![Halaman depan](public/og/home.jpg)
 
 **Versi mempelai wanita (Garden Green)**
 
@@ -26,13 +30,17 @@ Proyek ini versi demo dari pesanan undangan sungguhan. **Semua nama, alamat, dan
 - **Dua undangan untuk satu pasangan**: versi pihak wanita dan versi pihak pria, dengan tanggal, lokasi, dan tema yang berbeda.
 - **Ganti tema lewat link**: versi wanita bisa dibuka dengan `?tema=pink`, versi pria dengan `?tema=hijau`.
 - **Ucapan dan RSVP tersimpan ke Google Sheets** lewat Google Apps Script, tanpa server sendiri. Pemilik acara cukup membuka spreadsheet untuk melihat ucapan dan daftar tamu yang hadir.
-- **Animasi**: amplop pembuka, slideshow foto, partikel kelopak, kupu-kupu, dan teks yang muncul saat di-scroll.
+- **Amplop 3D di halaman depan**: nama yang diketik langsung tertulis di amplop, lalu amplopnya berbalik, segelnya terbuka, dan undangannya keluar.
+- **Adegan pembuka yang digerakkan scroll**: di versi pria, senja berganti malam lalu kamera masuk lewat pintu rumah gadang. Di versi wanita, foto selebar layar masuk ke lengkungan dan bunga mekar di sekelilingnya.
+- **Tampilan laptop sendiri**: panel pemandangan besar dengan menu ke tiap bagian. Bulan berjalan dan taman tumbuh mengikuti scroll.
+- **Kartu tamu**: setelah konfirmasi hadir, tamu mendapat kartu bernama yang bisa disimpan sebagai gambar.
+- **Galeri tumpukan foto**: lempar foto teratas ke samping, atau ketuk untuk memperbesar. Bisa juga dengan keyboard.
 - **Musik latar** dengan tombol putar/jeda.
 - **Hitung mundur** ke hari acara, tombol simpan ke Google Calendar, dan link Google Maps.
 - **Love Gift**: amplop yang bisa dibuka, nomor rekening dengan tombol salin.
 - **Preview link WhatsApp**: setiap versi punya judul, deskripsi, dan gambar sendiri.
 - **Responsif** untuk HP dan desktop, serta menghormati pengaturan _reduce motion_.
-- **12 contoh tema lain**: chat grup, desktop Y2K, game pixel, photobooth, gaya Instagram, minimalis, malam berbintang, pantai, dongeng pop-up, floral, adat, dan Jawa klasik.
+- **12 contoh tema lain** di rak yang bisa digeser: chat grup, desktop Y2K, game pixel, photobooth, gaya Instagram, minimalis, malam berbintang, pantai, dongeng pop-up, floral, adat, dan Jawa klasik.
 
 ## Keamanan form
 
@@ -57,7 +65,7 @@ npm install
 npm run dev
 ```
 
-Buka `http://localhost:5173/wanita?to=Nama Tamu`.
+Buka `http://localhost:5173` untuk halaman depan, atau langsung `http://localhost:5173/wanita?to=Nama Tamu`.
 
 Tanpa `.env`, form ucapan dan RSVP berjalan dalam **mode demo**: tampil normal, tetapi tidak tersimpan ke mana pun.
 
@@ -84,7 +92,7 @@ Semua data pasangan ada di satu file: [src/constants/pesanan.js](src/constants/p
 ```
 src/
 ├── views/        halaman: VersiWanita, VersiPria, Home, dan tema lain
-├── components/   komponen yang dipakai ulang: WishForm, RsvpForm, Countdown, PhotoSlideshow, ...
+├── components/   komponen yang dipakai ulang: HeroEnvelope, DesktopPanel, GuestPass, WishForm, RsvpForm, ...
 ├── constants/    data undangan dan URL Google Sheets
 ├── helpers/      fetch ke Google Sheets, link Google Calendar
 └── assets/       foto, ornamen, dan musik

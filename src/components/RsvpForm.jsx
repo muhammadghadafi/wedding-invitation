@@ -1,10 +1,12 @@
 import { useState } from "react";
 import { useSearchParams } from "react-router";
 import { kirimData } from "../helpers/sheet";
+import GuestPass from "./GuestPass";
 
 // Form konfirmasi kehadiran. Kalau prop simpanKe diisi ("wanita"/"pria"), jawaban disimpan ke Google Sheets.
 // Tanpa simpanKe masih contoh: belum tersimpan ke mana pun.
-export default function RsvpForm({ inputClass, buttonClass, pilihanClass, simpanKe = "" }) {
+// kartu: data kartu tamu yang muncul setelah tamu memilih hadir (boleh kosong).
+export default function RsvpForm({ inputClass, buttonClass, pilihanClass, simpanKe = "", kartu }) {
     const [searchParams] = useSearchParams();
     const [sent, setSent] = useState(false);
     const [sending, setSending] = useState(false);
@@ -58,7 +60,8 @@ export default function RsvpForm({ inputClass, buttonClass, pilihanClass, simpan
                 <div className="py-6 text-center" role="status">
                     <p className="text-xl font-bold">Terima kasih, {form.nama}!</p>
                     <p className="mt-2">{form.kehadiran === "Hadir" ? `Sampai jumpa di hari bahagia kami. Kami siapkan tempat untuk ${form.jumlah} orang.` : "Doa baik dari Anda sudah sangat berarti bagi kami."}</p>
-                    <button type="button" onClick={() => setSent(false)} className="mt-3 cursor-pointer py-2 underline underline-offset-4">Ubah jawaban</button>
+                    {kartu && form.kehadiran === "Hadir" && <GuestPass nama={form.nama.trim()} jumlah={form.jumlah} buttonClass={buttonClass} {...kartu} />}
+                    <button type="button" onClick={() => setSent(false)} className="mx-auto mt-3 block cursor-pointer py-2 underline underline-offset-4">Ubah jawaban</button>
                 </div>
             </>
         );

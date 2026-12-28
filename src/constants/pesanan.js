@@ -1,9 +1,9 @@
 import berdua1 from "../assets/pasangan/berdua-1.webp";
 import berdua2 from "../assets/pasangan/berdua-2.webp";
-import berdua3 from "../assets/pasangan/berdua-3.webp";
 import berdua4 from "../assets/pasangan/berdua-4.webp";
 import berdua5 from "../assets/pasangan/berdua-5.webp";
 import berdua6 from "../assets/pasangan/berdua-6.webp";
+import pelaminan from "../assets/foto/pelaminan.jpg";
 import fotoWanita from "../assets/pasangan/wanita.webp";
 import fotoPria from "../assets/pasangan/pria.webp";
 
@@ -24,16 +24,13 @@ export const shared = {
         foto: fotoPria,
         posisi: "50% 50%"
     },
-    // Foto berdua untuk adegan pembuka versi A
-    pembuka: [
-        { foto: berdua4, alt: "Pasangan pengantin berjalan bergandengan", posisi: "50% 55%" },
-        { foto: berdua3, alt: "Pasangan pengantin berpelukan di tepi pantai", posisi: "50% 30%" }
-    ],
-    // Galeri 6 foto: pas 3 baris, 2 foto per baris
+    // Foto berdua untuk cover dan adegan pembuka versi A. Ukuran 2:3, kepala mempelai di sekitar tengah foto
+    pembuka: { foto: berdua4, alt: "Pasangan pengantin berjalan bergandengan di bawah pohon palem" },
+    // Galeri: tampil sebagai tumpukan foto. Di laptop dipakai juga sebagai latar panel versi A
     galeri: [
         { foto: berdua1, alt: "Pengantin bergandengan tangan", posisi: "50% 50%" },
         { foto: berdua2, alt: "Cincin pernikahan di jari pengantin", posisi: "50% 50%" },
-        { foto: berdua3, alt: "Pengantin berpelukan di tepi pantai", posisi: "50% 30%" },
+        { foto: pelaminan, alt: "Jalan berhias bunga menuju pelaminan", posisi: "30% 50%" },
         { foto: berdua4, alt: "Pengantin berjalan di bawah pohon palem", posisi: "50% 55%" },
         { foto: berdua5, alt: "Buket bunga pengantin", posisi: "50% 50%" },
         { foto: berdua6, alt: "Kursi pengantin berhias bunga", posisi: "50% 50%" }

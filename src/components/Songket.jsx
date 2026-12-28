@@ -1,35 +1,37 @@
 import { useId } from "react";
 
-// Pita motif songket: pucuk rebung dan belah ketupat
+// Pita motif songket: pucuk rebung dan belah ketupat. Yang bergeser SVG utuhnya, bukan isinya, supaya ringan di HP
 export function SongketBand({ className = "", flip = false }) {
     const id = useId();
 
     return (
         <>
-            <svg className={`block h-20 w-full ${className}`} aria-hidden="true">
-                <defs>
-                    <pattern
-                        id={id}
-                        width="40"
-                        height="80"
-                        patternUnits="userSpaceOnUse"
-                        patternTransform={flip ? "translate(0 80) scale(1 -1)" : undefined}
-                    >
-                        <g fill="none" stroke="currentColor" strokeWidth="1.2">
-                            <path d="M0 1.5h40M0 5.5h40M0 33.5h40M0 37.5h40" />
-                            <path d="M20 8l12 11.5L20 31 8 19.5z" />
-                            <path d="M0 8l12 11.5L0 31M40 8L28 19.5 40 31" opacity=".6" />
-                            <path d="M1 40l19 39 19-39M7 40l13 27 13-27M13 40l7 15 7-15" />
-                        </g>
-                        <g fill="currentColor">
-                            <path d="M20 13.5l6 6-6 6-6-6z" />
-                            <path d="M0 15l4.5 4.5L0 24zM40 15l-4.5 4.5L40 24zM17 40h6l-3 7z" />
-                            <path d="M0 62l3 5-3 5zM40 62l-3 5 3 5z" />
-                        </g>
-                    </pattern>
-                </defs>
-                <rect x="-40" width="130%" height="80" className="geser-pita" fill={`url(#${id})`} />
-            </svg>
+            <div className={`h-20 w-full overflow-hidden ${className}`} aria-hidden="true">
+                <svg className="geser-pita -ml-10 block h-20 w-[calc(100%+40px)] max-w-none">
+                    <defs>
+                        <pattern
+                            id={id}
+                            width="40"
+                            height="80"
+                            patternUnits="userSpaceOnUse"
+                            patternTransform={flip ? "translate(0 80) scale(1 -1)" : undefined}
+                        >
+                            <g fill="none" stroke="currentColor" strokeWidth="1.2">
+                                <path d="M0 1.5h40M0 5.5h40M0 33.5h40M0 37.5h40" />
+                                <path d="M20 8l12 11.5L20 31 8 19.5z" />
+                                <path d="M0 8l12 11.5L0 31M40 8L28 19.5 40 31" opacity=".6" />
+                                <path d="M1 40l19 39 19-39M7 40l13 27 13-27M13 40l7 15 7-15" />
+                            </g>
+                            <g fill="currentColor">
+                                <path d="M20 13.5l6 6-6 6-6-6z" />
+                                <path d="M0 15l4.5 4.5L0 24zM40 15l-4.5 4.5L40 24zM17 40h6l-3 7z" />
+                                <path d="M0 62l3 5-3 5zM40 62l-3 5 3 5z" />
+                            </g>
+                        </pattern>
+                    </defs>
+                    <rect width="100%" height="80" fill={`url(#${id})`} />
+                </svg>
+            </div>
         </>
     );
 }
@@ -96,17 +98,15 @@ export function Medallion({ children, className = "" }) {
     return (
         <>
             <div className={`relative grid place-items-center ${className}`}>
-                <svg viewBox="0 0 200 200" className="absolute inset-0 size-full" aria-hidden="true">
-                    <g className="putar" fill="var(--medali, #4b0f19)" stroke="var(--medali-garis, #d3a955)" strokeWidth="2">
-                        <path d="M100 4l28 28h40v40l28 28-28 28v40h-40l-28 28-28-28H32v-40L4 100l28-28V32h40z" />
-                        <path d="M100 18l22 22h36v36l24 24-24 24v36h-36l-22 22-22-22H42v-36l-24-24 24-24V40h36z" strokeWidth="1" />
-                        <circle cx="100" cy="100" r="50" strokeWidth="1" />
-                    </g>
-                    <g fill="var(--medali-garis, #d3a955)">
-                        {[0, 45, 90, 135, 180, 225, 270, 315].map((angle) => (
-                            <path key={angle} transform={`rotate(${angle} 100 100)`} d="M100 28l5 8-5 8-5-8z" />
-                        ))}
-                    </g>
+                <svg viewBox="0 0 200 200" className="putar absolute inset-0 size-full" fill="var(--medali, #4b0f19)" stroke="var(--medali-garis, #d3a955)" strokeWidth="2" aria-hidden="true">
+                    <path d="M100 4l28 28h40v40l28 28-28 28v40h-40l-28 28-28-28H32v-40L4 100l28-28V32h40z" />
+                    <path d="M100 18l22 22h36v36l24 24-24 24v36h-36l-22 22-22-22H42v-36l-24-24 24-24V40h36z" strokeWidth="1" />
+                    <circle cx="100" cy="100" r="50" strokeWidth="1" />
+                </svg>
+                <svg viewBox="0 0 200 200" className="absolute inset-0 size-full" fill="var(--medali-garis, #d3a955)" aria-hidden="true">
+                    {[0, 45, 90, 135, 180, 225, 270, 315].map((angle) => (
+                        <path key={angle} transform={`rotate(${angle} 100 100)`} d="M100 28l5 8-5 8-5-8z" />
+                    ))}
                 </svg>
                 <div className="relative">{children}</div>
             </div>

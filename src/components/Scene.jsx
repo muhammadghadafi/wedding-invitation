@@ -31,6 +31,23 @@ export function Layer({ from, delay = 0, duration = 1.7, className = "", style, 
     );
 }
 
+// Gambar yang diulang ke samping dan dicerminkan bergantian, supaya tetap menyambung di layar selebar apa pun.
+// tembus = gambarnya tembus pandang (gunung, bukit): sambungannya dilebur supaya tidak terlihat garis.
+// plus-lighter menjumlahkan dua gambar yang tertumpuk, jadi kepekatannya tetap sama
+export function ImageRow({ src, className = "", tembus = false }) {
+    const sambungan = tembus ? "-mx-2 mix-blend-plus-lighter [mask-image:linear-gradient(to_right,transparent,#000_16px,#000_calc(100%-16px),transparent)]" : "-mx-px";
+
+    return (
+        <>
+            <div aria-hidden="true" className={`flex justify-center ${tembus ? "isolate" : ""} ${className}`}>
+                {Array.from({ length: 5 }, (_, index) => (
+                    <img key={index} src={src} alt="" className={`h-full w-auto max-w-none shrink-0 ${sambungan} ${index % 2 ? "-scale-x-100" : ""}`} />
+                ))}
+            </div>
+        </>
+    );
+}
+
 // Kartu nama tamu dan tombol buka di cover
 export function GuestCard({ guestName, handleOpen, className = "", nameClass = "", buttonClass = "", sapaan = "Kepada Bapak/Ibu/Saudara/i", children }) {
     return (

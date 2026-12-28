@@ -26,8 +26,9 @@ function createParticle(setelan, width, height) {
     };
 }
 
-// Butiran yang melayang di atas undangan: emas, bintang, kelopak, atau hati
-export default function Particles({ type }) {
+// Butiran yang melayang di atas undangan: emas, bintang, kelopak, atau hati.
+// full = selebar layar, className = letak kanvas (bawaan: di atas seluruh halaman)
+export default function Particles({ type, full = false, className = "fixed inset-x-0 top-0 z-40 h-svh" }) {
     const canvasRef = useRef(null);
 
     useEffect(() => {
@@ -54,7 +55,10 @@ export default function Particles({ type }) {
             context.setTransform(ratio, 0, 0, ratio, 0, 0);
 
             if (!particles.length) {
-                particles = Array.from({ length: setelan.jumlah }, () => createParticle(setelan, width, height));
+                // Layar lebar butuh butiran lebih banyak supaya tidak terlihat sepi
+                const jumlah = Math.round(setelan.jumlah * Math.min(3, Math.max(1, width / 480)));
+
+                particles = Array.from({ length: jumlah }, () => createParticle(setelan, width, height));
             }
         }
 
@@ -132,7 +136,7 @@ export default function Particles({ type }) {
             <canvas
                 ref={canvasRef}
                 aria-hidden="true"
-                className="pointer-events-none fixed inset-x-0 top-0 z-40 mx-auto h-svh w-full max-w-[480px]"
+                className={`pointer-events-none mx-auto w-full ${className} ${full ? "" : "max-w-[480px]"}`}
             />
         </>
     );

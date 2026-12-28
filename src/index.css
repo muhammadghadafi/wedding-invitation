@@ -69,6 +69,13 @@ h1, h2, h3 {
     text-wrap: balance;
 }
 
+/* Lompat antar bagian bergerak halus, kecuali tamu meminta gerakan dikurangi */
+@media (prefers-reduced-motion: no-preference) {
+    html {
+        scroll-behavior: smooth;
+    }
+}
+
 button, a {
     -webkit-tap-highlight-color: transparent;
 }
@@ -89,6 +96,42 @@ button, a {
 /* Bingkai kubah untuk tema Adat */
 .kubah {
     clip-path: url(#kubah);
+}
+
+/* Foto pembuka versi wanita. --bingkai 0 = foto memenuhi layar, 1 = foto di dalam lengkungan.
+   Dipakai di cover dan di adegan pembuka, jadi posisinya selalu sama persis saat berpindah. */
+.panggung-foto {
+    container-type: size;
+    --lebar: min(72cqw, 34cqh);
+    --tinggi: 46cqh;
+    --atas: 9cqh;
+}
+
+.foto-lengkung {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    clip-path: inset(
+        calc(var(--bingkai) * var(--atas))
+        calc(var(--bingkai) * (50cqw - var(--lebar) / 2))
+        calc(var(--bingkai) * (100cqh - var(--atas) - var(--tinggi)))
+        round calc(var(--bingkai) * var(--lebar) / 2) calc(var(--bingkai) * var(--lebar) / 2) 0 0
+    );
+}
+
+/* Foto 2:3. Kepala mempelai ada di 47% tinggi foto, jadi posisi atasnya dihitung dari situ */
+.foto-lengkung img {
+    --penuh: max(100cqw, 66.7cqh);
+    --kecil: calc(var(--lebar) * 1.9);
+    position: absolute;
+    left: 50%;
+    max-width: none;
+    width: calc(var(--penuh) + var(--bingkai) * (var(--kecil) - var(--penuh)));
+    top: calc(
+        (1 - var(--bingkai)) * max(100cqh - 1.5 * var(--penuh), 16cqh - 0.7 * var(--penuh))
+        + var(--bingkai) * (var(--atas) + 0.24 * var(--tinggi) - 0.7 * var(--kecil))
+    );
+    translate: -50% 0;
 }
 
 .tanpa-scrollbar {
@@ -179,13 +222,19 @@ button, a {
     14%, 100% { transform: translate(-320px, 190px) scaleX(1); opacity: 0; }
 }
 
+@keyframes kedip {
+    from { opacity: 0.3; }
+    to { opacity: 1; }
+}
+
+.kedip { animation: kedip 2.6s ease-in-out infinite alternate; }
 .ombak { animation: ombak 7s linear infinite; }
 .apung { animation: apung 3.2s ease-in-out infinite alternate; }
 .melayang { animation: melayang 9s ease-in-out infinite alternate; }
 .bintang-jatuh { animation: bintang-jatuh 7s ease-in infinite; }
 
 @media (prefers-reduced-motion: reduce) {
-    .ayun, .putar, .kepak, .napas, .ken-burns, .geser-pita, .jalan, .cat-air, .kilau, .ombak, .apung, .melayang {
+    .ayun, .putar, .kepak, .napas, .ken-burns, .geser-pita, .jalan, .cat-air, .kilau, .ombak, .apung, .melayang, .kedip {
         animation: none;
     }
 
